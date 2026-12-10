@@ -718,15 +718,17 @@ export default function Dashboard({
       {/* 8. List Transaksi Terbaru */}
       <div id="recent-transactions" className="space-y-2.5">
         <div className="flex justify-between items-center px-1">
+          <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+            Transaksi Terbaru
+          </span>
           <span
             aria-hidden={isRecentTxScrolled}
-            className={`text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)] transition-all duration-200 ease-out ${
+            className={`text-[11px] text-[var(--color-text-muted)] font-medium transition-all duration-200 ease-out ${
               isRecentTxScrolled ? 'opacity-0 -translate-y-1 pointer-events-none select-none' : 'opacity-100 translate-y-0'
             }`}
           >
-            Transaksi Terbaru
+            5 transaksi terakhir
           </span>
-          <span className="text-[11px] text-[var(--color-text-muted)] font-medium">5 transaksi terakhir</span>
         </div>
 
         {recentTransactions.length === 0 ? (
