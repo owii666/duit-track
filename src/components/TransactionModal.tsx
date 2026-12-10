@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { AppSettings, Transaction, Wallet } from '../types';
 import { getWallets } from '../db/indexedDB';
 import { formatRupiah, getTodayLocalDateStr } from '../utils/financeHelpers';
-import { Check, X, Calendar, Plus, BookOpen, Camera, ShoppingBag, Coins, Bookmark, ArrowRightLeft, Wallet as WalletIcon } from 'lucide-react';
+import { Check, X, Calendar, ChevronDown, Plus, BookOpen, Camera, ShoppingBag, Coins, Bookmark, ArrowRightLeft, Wallet as WalletIcon } from 'lucide-react';
 import CategoryIcon from './CategoryIcon';
 
 interface TransactionModalProps {
@@ -415,12 +415,20 @@ export default function TransactionModal({
               <label className="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider flex items-center gap-1">
                 <Calendar size={12} /> Tanggal
               </label>
-              <input
-                type="date"
-                value={date}
-                onChange={e => setDate(e.target.value)}
-                className="w-full text-xs p-2.5 bg-white border border-[var(--color-border)] rounded-xl font-mono text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)]"
-              />
+              <div className="relative">
+                <input
+                  type="date"
+                  value={date}
+                  onChange={e => setDate(e.target.value)}
+                  className="date-input-modern appearance-none w-full text-xs pl-2.5 pr-7 py-2.5 bg-white border border-[var(--color-border)] rounded-xl font-mono text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
+                />
+                <ChevronDown
+                  size={13}
+                  strokeWidth={2.2}
+                  className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-primary)]"
+                  aria-hidden="true"
+                />
+              </div>
             </div>
           </div>
 

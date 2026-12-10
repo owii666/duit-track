@@ -303,9 +303,11 @@ body {
 .scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-hover) transparent;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 .scrollbar-thin::-webkit-scrollbar {
-  width: 4px;
+  width: 6px;
 }
 .scrollbar-thin::-webkit-scrollbar-track {
   background: transparent;
@@ -318,9 +320,20 @@ body {
   background: var(--color-accent);
 }
 
-/* Proportional spacing for native date picker indicator */
-input[type="date"]::-webkit-calendar-picker-indicator {
-  margin-right: 0px;
+/* Proportional spacing & native picker overlay for date inputs with custom chevron */
+input[type="date"].date-input-modern {
+  position: relative;
+}
+input[type="date"].date-input-modern::-webkit-calendar-picker-indicator {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 2rem;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
   cursor: pointer;
 }
 

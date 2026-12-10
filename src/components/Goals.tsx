@@ -644,12 +644,20 @@ export default function Goals({ transactions = [], settings, onGoalUpdated }: Go
                     </div>
                     <div className="space-y-1">
                       <label className="text-[11px] font-bold text-[var(--color-text-secondary)] uppercase tracking-wider">Tanggal Mutasi</label>
-                      <input
-                        type="date"
-                        value={logDate}
-                        onChange={e => setLogDate(e.target.value)}
-                        className="w-full text-xs p-2.5 bg-white border border-[var(--color-border)] rounded-xl font-mono font-medium text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)]"
-                      />
+                      <div className="relative">
+                        <input
+                          type="date"
+                          value={logDate}
+                          onChange={e => setLogDate(e.target.value)}
+                          className="date-input-modern appearance-none w-full text-xs pl-2.5 pr-7 py-2.5 bg-white border border-[var(--color-border)] rounded-xl font-mono font-medium text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-accent)] cursor-pointer"
+                        />
+                        <ChevronDown
+                          size={13}
+                          strokeWidth={2.2}
+                          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-primary)]"
+                          aria-hidden="true"
+                        />
+                      </div>
                     </div>
                   </div>
 

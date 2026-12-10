@@ -54,7 +54,7 @@ export default function Dashboard({
 
   const heatmapCells = useMemo(() => getHeatmapData(transactions), [transactions]);
 
-  // Sort by newest date & createdAt, limit display to max 5 recent transactions
+  // Sort by newest date & createdAt without truncating the list
   const recentTransactions = useMemo(() => {
     return [...transactions]
       .sort((a, b) => {
@@ -63,8 +63,7 @@ export default function Dashboard({
         const createdCompare = (b.createdAt || 0) - (a.createdAt || 0);
         if (createdCompare !== 0) return createdCompare;
         return (b.id || 0) - (a.id || 0);
-      })
-      .slice(0, 5);
+      });
   }, [transactions]);
 
   useEffect(() => {
@@ -727,7 +726,7 @@ export default function Dashboard({
               isRecentTxScrolled ? 'opacity-0 -translate-y-1 pointer-events-none select-none' : 'opacity-100 translate-y-0'
             }`}
           >
-            5 transaksi terakhir
+            Semua transaksi
           </span>
         </div>
 
