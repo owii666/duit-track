@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { Transaction, StreakDay, AppSettings, Goal, Wallet } from '../types';
 import { getWallets } from '../db/indexedDB';
 import { formatRupiah, getMonthlySummary, calculateOverallBalance, predictBrokeDate, getHeatmapData, getTodayLocalDateStr, parseLocalDate, calculateWalletBalances } from '../utils/financeHelpers';
@@ -36,6 +36,8 @@ export default function Dashboard({
   const [showStreakModal, setShowStreakModal] = useState(false);
   const [tutorialStep, setTutorialStep] = useState<number | null>(null);
   const [wallets, setWallets] = useState<Wallet[]>([]);
+  const [isRecentTxScrolled, setIsRecentTxScrolled] = useState(false);
+  const recentTxListRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     getWallets().then(setWallets).catch(console.error);
@@ -51,6 +53,31 @@ export default function Dashboard({
   const brokePrediction = useMemo(() => predictBrokeDate(transactions, overallBalance), [transactions, overallBalance]);
 
   const heatmapCells = useMemo(() => getHeatmapData(transactions), [transactions]);
+
+  // Sort by newest date & createdAt, limit display to max 5 recent transactions
+  const recentTransactions = useMemo(() => {
+    return [...transactions]
+      .sort((a, b) => {
+        const dateCompare = (b.date || '').localeCompare(a.date || '');
+        if (dateCompare !== 0) return dateCompare;
+        const createdCompare = (b.createdAt || 0) - (a.createdAt || 0);
+        if (createdCompare !== 0) return createdCompare;
+        return (b.id || 0) - (a.id || 0);
+      })
+      .slice(0, 5);
+  }, [transactions]);
+
+  useEffect(() => {
+    const el = recentTxListRef.current;
+    if (!el || el.scrollTop <= 2) {
+      setIsRecentTxScrolled(false);
+    }
+  }, [recentTransactions]);
+
+  const handleRecentTxScroll = useCallback((e: React.UIEvent<HTMLDivElement>) => {
+    const scrolled = e.currentTarget.scrollTop > 2;
+    setIsRecentTxScrolled(prev => (prev !== scrolled ? scrolled : prev));
+  }, []);
 
   const [userName, setUserName] = useState(() => localStorage.getItem('finance_user_name') || 'Budi');
   const [profilePhoto, setProfilePhoto] = useState(() => localStorage.getItem('finance_profile_photo') || '');
@@ -691,23 +718,34 @@ export default function Dashboard({
       {/* 8. List Transaksi Terbaru */}
       <div id="recent-transactions" className="space-y-2.5">
         <div className="flex justify-between items-center px-1">
-          <span className="text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">Transaksi Terbaru</span>
-          <span className="text-[11px] text-[var(--color-text-muted)] font-medium">3 transaksi terakhir</span>
+          <span
+            aria-hidden={isRecentTxScrolled}
+            className={`text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)] transition-all duration-200 ease-out ${
+              isRecentTxScrolled ? 'opacity-0 -translate-y-1 pointer-events-none select-none' : 'opacity-100 translate-y-0'
+            }`}
+          >
+            Transaksi Terbaru
+          </span>
+          <span className="text-[11px] text-[var(--color-text-muted)] font-medium">5 transaksi terakhir</span>
         </div>
 
-        {transactions.length === 0 ? (
+        {recentTransactions.length === 0 ? (
           <div className="bg-white p-6 text-center border border-[var(--color-border)] rounded-2xl shadow-xs">
             <p className="text-xs font-medium text-[var(--color-text-muted)]">Belum ada transaksi diinput. Mulai catat yuk!</p>
           </div>
         ) : (
-          <div className="space-y-2">
-            {transactions.slice(0, 3).map(tx => {
+          <div
+            ref={recentTxListRef}
+            onScroll={handleRecentTxScroll}
+            className="space-y-2 max-h-[240px] overflow-y-auto overscroll-contain pr-1 scrollbar-thin"
+          >
+            {recentTransactions.map(tx => {
               const isExpense = tx.type === 'expense';
               const isSaving = tx.type === 'saving';
 
               return (
                 <div 
-                  key={tx.id} 
+                  key={tx.id ?? tx.createdAt} 
                   className="bg-white p-3 border border-[var(--color-border)] rounded-xl shadow-xs flex justify-between items-center hover:border-[var(--color-border-hover)] transition-colors"
                 >
                   <div className="flex items-center gap-3">

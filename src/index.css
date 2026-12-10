@@ -299,6 +299,31 @@ body {
   background: var(--color-accent);
 }
 
+/* Minimalist Thin Scrollbar for Recent Transactions List */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-hover) transparent;
+}
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: var(--color-border-hover);
+  border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent);
+}
+
+/* Proportional spacing for native date picker indicator */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  margin-right: 4px;
+  cursor: pointer;
+}
+
 /* Pulse animation for flame/streak */
 @keyframes pulse-flame {
   0%, 100% {

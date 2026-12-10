@@ -10,6 +10,7 @@ import {
   ArrowDownLeft, 
   Target, 
   ChevronRight, 
+  ChevronDown,
   X, 
   Sparkles, 
   PieChart, 
@@ -778,24 +779,30 @@ export default function Goals({ transactions = [], settings, onGoalUpdated }: Go
             <div>
               <span className="text-[10px] font-bold text-[var(--color-text-muted)] uppercase tracking-wider block">Periode Budget</span>
               <div className="flex items-center gap-2 mt-1.5">
-                <select
-                  value={selectedMonth}
-                  onChange={e => setSelectedMonth(Number(e.target.value))}
-                  className="flex-1 border border-[var(--color-border)] rounded-xl px-3 py-2 text-xs font-bold text-[var(--color-text-primary)] bg-white cursor-pointer focus:outline-none focus:border-[var(--color-accent)]"
-                >
-                  {MONTH_NAMES.map((m, idx) => (
-                    <option key={idx} value={idx}>{m}</option>
-                  ))}
-                </select>
-                <select
-                  value={selectedYear}
-                  onChange={e => setSelectedYear(Number(e.target.value))}
-                  className="flex-1 border border-[var(--color-border)] rounded-xl px-3 py-2 text-xs font-bold text-[var(--color-text-primary)] bg-white cursor-pointer focus:outline-none focus:border-[var(--color-accent)]"
-                >
-                  {yearsList.map(y => (
-                    <option key={y} value={y}>{y}</option>
-                  ))}
-                </select>
+                <div className="relative flex-1">
+                  <select
+                    value={selectedMonth}
+                    onChange={e => setSelectedMonth(Number(e.target.value))}
+                    className="w-full appearance-none border border-[var(--color-border)] rounded-xl pl-3 pr-8 py-2 text-xs font-bold text-[var(--color-text-primary)] bg-white cursor-pointer focus:outline-none focus:border-[var(--color-accent)]"
+                  >
+                    {MONTH_NAMES.map((m, idx) => (
+                      <option key={idx} value={idx}>{m}</option>
+                    ))}
+                  </select>
+                  <ChevronDown size={14} strokeWidth={2.2} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-primary)]" aria-hidden="true" />
+                </div>
+                <div className="relative flex-1">
+                  <select
+                    value={selectedYear}
+                    onChange={e => setSelectedYear(Number(e.target.value))}
+                    className="w-full appearance-none border border-[var(--color-border)] rounded-xl pl-3 pr-8 py-2 text-xs font-bold text-[var(--color-text-primary)] bg-white cursor-pointer focus:outline-none focus:border-[var(--color-accent)]"
+                  >
+                    {yearsList.map(y => (
+                      <option key={y} value={y}>{y}</option>
+                    ))}
+                  </select>
+                  <ChevronDown size={14} strokeWidth={2.2} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-primary)]" aria-hidden="true" />
+                </div>
               </div>
             </div>
 

@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Transaction, AppSettings } from '../types';
 import { formatRupiah, parseLocalDate } from '../utils/financeHelpers';
+import { ChevronDown } from 'lucide-react';
 import gsap from 'gsap';
 
 interface StatisticsProps {
@@ -310,24 +311,30 @@ export default function Statistics({ transactions, settings }: StatisticsProps) 
       <div id="stats-filter" className="bg-white p-3.5 border border-[var(--color-border)] rounded-2xl shadow-xs flex items-center justify-between gap-3">
         <span className="text-xs font-bold text-[var(--color-text-secondary)] uppercase tracking-wider">Periode Analisis</span>
         <div className="flex gap-2">
-          <select
-            value={selectedMonth}
-            onChange={(e) => setSelectedMonth(Number(e.target.value))}
-            className="border border-[var(--color-border)] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[var(--color-text-primary)] bg-white cursor-pointer focus:outline-none focus:border-[var(--color-accent)]"
-          >
-            {MONTH_NAMES.map((m, idx) => (
-              <option key={idx} value={idx}>{m}</option>
-            ))}
-          </select>
-          <select
-            value={selectedYear}
-            onChange={(e) => setSelectedYear(Number(e.target.value))}
-            className="border border-[var(--color-border)] rounded-xl px-2.5 py-1.5 text-xs font-bold text-[var(--color-text-primary)] bg-white cursor-pointer focus:outline-none focus:border-[var(--color-accent)]"
-          >
-            {years.map(y => (
-              <option key={y} value={y}>{y}</option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              value={selectedMonth}
+              onChange={(e) => setSelectedMonth(Number(e.target.value))}
+              className="appearance-none border border-[var(--color-border)] rounded-xl pl-3 pr-7 py-1.5 text-xs font-bold text-[var(--color-text-primary)] bg-white cursor-pointer focus:outline-none focus:border-[var(--color-accent)]"
+            >
+              {MONTH_NAMES.map((m, idx) => (
+                <option key={idx} value={idx}>{m}</option>
+              ))}
+            </select>
+            <ChevronDown size={13} strokeWidth={2.2} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-primary)]" aria-hidden="true" />
+          </div>
+          <div className="relative">
+            <select
+              value={selectedYear}
+              onChange={(e) => setSelectedYear(Number(e.target.value))}
+              className="appearance-none border border-[var(--color-border)] rounded-xl pl-3 pr-7 py-1.5 text-xs font-bold text-[var(--color-text-primary)] bg-white cursor-pointer focus:outline-none focus:border-[var(--color-accent)]"
+            >
+              {years.map(y => (
+                <option key={y} value={y}>{y}</option>
+              ))}
+            </select>
+            <ChevronDown size={13} strokeWidth={2.2} className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[var(--color-text-primary)]" aria-hidden="true" />
+          </div>
         </div>
       </div>
 
